@@ -15,21 +15,9 @@ Machine-learning detectors for malicious Python packages often report accuracy a
 
 ## Data
 
-The dataset is not included in this repository. Download QUT-DV25 from [doi.org/10.7910/DVN/LBMXJY](https://doi.org/10.7910/DVN/LBMXJY) and check its licence terms before redistributing anything.
+The dataset is not included in this repository. It's the QUT-DV25 from [doi.org/10.7910/DVN/LBMXJY](https://doi.org/10.7910/DVN/LBMXJY).
 
-Only the six processed tables (about 28 MB) are needed, not the raw traces. Place them here:
-
-```
-data/processed/
-    QUT-DV25_Filetop_Traces.csv
-    QUT-DV25_Install_Traces.csv
-    QUT-DV25_Opensnoop_Traces.csv
-    QUT-DV25_Pattern_Traces.csv
-    QUT-DV25_SysCall_Traces.csv
-    QUT-DV25_TCP_Traces.csv
-```
-
-The `data/` folder is git-ignored. In the tables, `Package_Name` identifies a package and `Level` is the label (1 = malicious, 0 = benign).
+The `data/` folder is git-ignored.
 
 ## Status
 
