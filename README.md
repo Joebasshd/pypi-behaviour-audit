@@ -43,4 +43,4 @@ Vu, D.-L., Newman, Z. and Meyers, J.S. (2023) 'Bad snakes: Understanding and imp
 
 ## Licence
 
-Not yet chosen.
+Apache 2.0
