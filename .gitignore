@@ -3,3 +3,6 @@ data/
 CLAUDE.md
 .ipynb_checkpoints
 FINDINGS.md
+__pycache__/
+.pytest_cache/
+*.egg-info/

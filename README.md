@@ -21,11 +21,42 @@ The `data/` folder is git-ignored.
 
 ## Status
 
-Early stage. Study design is in progress and no results are published here yet. Planned deliverables:
+The exploratory analysis is complete: notebooks `01`–`08` in `notebooks/` answer all four research questions, and their findings drive the next steps. Planned deliverables:
 
-- A small Python package for loading the tables, building leakage-safe splits and reporting base-rate-aware metrics
-- Reproducible experiments with fixed seeds, a pinned environment and one command per results table
-- A paper draft written from the results
+- [x] A small Python package for loading the tables, building leakage-safe splits and reporting base-rate-aware metrics (`src/pypi_behaviour_audit`)
+- [ ] Reproducible experiments with fixed seeds, a pinned environment and one command per results table
+- [ ] A paper draft written from the results
+
+## Package
+
+Install it in editable mode from the repository root, with the test extras:
+
+```
+pip install -e ".[dev]"
+```
+
+Load the merged dataset and score a detector with family-grouped cross-validation:
+
+```python
+from pypi_behaviour_audit import load_dataset
+from pypi_behaviour_audit.evaluation import oof_scores
+from pypi_behaviour_audit.metrics import ppv, tpr_at_fpr
+
+ds = load_dataset()  # reads data/processed/QUT-DV25_*_Traces.csv
+scores = oof_scores(ds.feat, ds.y, "rf", ds.sets["headline"], scheme="grouped", seed=0)
+tpr = tpr_at_fpr(scores[ds.y == 0], scores[ds.masks["completed"]], fpr=0.01)
+print(f"completed-install malware caught at 1% FPR: {tpr:.1%}, real alerts at 0.1% malicious: {ppv(tpr, 0.01, 0.001):.1%}")
+```
+
+| Module | Contents |
+|---|---|
+| `data` | Locate, read and merge the six trace tables |
+| `features` | Derived features, package families, the `leaky` / `leak-safe` / `headline` feature sets, install-state masks, install-era dating |
+| `models` | Random-forest and MLP pipelines (numeric features + Pattern TF-IDF) |
+| `evaluation` | Random and family-grouped stratified folds, out-of-fold scores |
+| `metrics` | Accuracy/TPR/FPR/AUC, Wilson intervals, precision at a base rate, detection at a fixed false-positive rate |
+
+`headline` is the feature set to use: 52 behavioural columns with no Install-table columns, which leak the label (see notebooks 02–05). Run the tests with `pytest`; the dataset checks are skipped when `data/processed` is absent.
 
 ## Scope
 
