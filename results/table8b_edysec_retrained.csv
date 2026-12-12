@@ -1,0 +1,15 @@
+,,,accuracy,accuracy,FPR,FPR,FNR,FNR,AUC,AUC,caught @FPR 0.50%,caught @FPR 0.50%,caught @FPR 1.00%,caught @FPR 1.00%
+,,,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std
+split,epochs,variant,,,,,,,,,,,,
+published,200,as published,99.44,,0.56,,0.56,,99.99,,99.25,,99.81,
+published,200,without dependency counts,99.25,,0.37,,1.12,,99.97,,99.25,,99.53,
+published,200,call lists sorted,95.94,,3.45,,4.68,,99.2,,82.32,,88.12,
+published,200,"call lists sorted, without dependency counts",94.35,,6.06,,5.24,,98.77,,78.86,,84.57,
+published,30,as published,99.21,0.08,0.87,0.47,0.72,0.61,99.98,0.01,99.1,0.05,99.5,0.3
+published,30,without dependency counts,99.31,0.03,0.72,0.14,0.65,0.09,99.97,0.01,99.16,0.16,99.41,0.14
+published,30,call lists sorted,95.97,0.22,4.48,1.62,3.59,1.36,99.39,0.05,83.1,0.59,86.4,1.46
+published,30,"call lists sorted, without dependency counts",94.75,0.49,4.17,1.12,6.33,2.07,98.93,0.07,78.08,2.02,82.88,1.31
+grouped,30,as published,99.36,0.2,0.49,0.2,0.79,0.34,99.98,0.01,99.35,0.37,99.64,0.25
+grouped,30,without dependency counts,99.22,0.1,0.36,0.2,1.21,0.06,99.97,0.01,98.95,0.2,99.21,0.26
+grouped,30,call lists sorted,95.72,0.42,4.41,1.06,4.16,0.59,99.28,0.04,81.17,5.81,86.77,1.95
+grouped,30,"call lists sorted, without dependency counts",94.57,0.2,4.6,0.1,6.25,0.32,98.76,0.2,77.18,2.99,82.02,0.78

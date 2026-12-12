@@ -1,9 +1,10 @@
-"""Table 6: eDySec's 17 selected features, encoded three ways, against the headline feature set.
+"""Table 6: the 17 features of eDySec's explanation analysis, encoded three ways, against the headline feature set.
 
-eDySec (arXiv 2604.26219) lists 17 features, three of which are lists: read processes, TCP state
-transitions and dependencies. They are encoded as counts (as in notebook 02) or as text/dictionary
-features, with and without the raw dependency list, which carries dependency versions and so the
-install date. The headline row uses the same model as tables 1-5. Family-grouped 5-fold CV.
+Figure 9 of eDySec (arXiv 2604.26219) shows 17 features, which are not the 17 behind its reported accuracy
+(see table 8). Three of them are lists: read processes, TCP state transitions and dependencies. They are
+encoded as counts (as in notebook 02) or as text/dictionary features, with and without the raw dependency
+list, which carries dependency versions and so the install date. The headline row uses the same model as
+tables 1-5. Family-grouped 5-fold CV.
 """
 
 import ast

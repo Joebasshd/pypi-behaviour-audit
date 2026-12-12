@@ -9,12 +9,14 @@ import pandas as pd
 RESULTS_DIR = Path(__file__).resolve().parent.parent / "results"
 
 
-def parse_args(description, default_seeds):
+def parse_args(description, default_seeds, add_arguments=None):
     parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--seeds", type=int, default=default_seeds,
                         help=f"number of CV seeds, starting at 0 (default {default_seeds}, as in the notebooks)")
     parser.add_argument("--data-dir", default=None, help="folder holding the QUT-DV25 CSVs (default: data/processed)")
     parser.add_argument("--out", type=Path, default=RESULTS_DIR, help="output folder for CSVs (default: results/)")
+    if add_arguments:
+        add_arguments(parser)
     return parser.parse_args()
 
 

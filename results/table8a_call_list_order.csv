@@ -1,0 +1,4 @@
+order,list,category list: benign,category list: malicious,as a rule: TPR,as a rule: FPR,full list: benign,full list: malicious
+lseek before close,Unique_File_Operations_List,0.0,100.0,92.51,0.0,31.63,36.07
+ioctl before poll,Unique_IO_Operations_List,0.0,86.93,71.39,0.0,93.51,86.93
+wait4 before getpid,Unique_Process_Management_Operations_List,0.0,100.0,47.05,0.0,10.83,29.08
