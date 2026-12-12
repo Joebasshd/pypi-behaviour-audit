@@ -1,0 +1,6 @@
+column,median before,median after,median extra,share that must add (%)
+Total_System_Calls,8296.0,16693.0,3554.0,63.0
+Network_Operations,41.0,115.0,61.0,76.0
+Process_Management_Operations,41.0,75.0,28.0,71.0
+Total_Reads,970046.0,1538851.0,0.0,44.0
+Total_Entries,504.0,940.0,147.0,59.0

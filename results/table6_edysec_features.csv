@@ -1,0 +1,9 @@
+model,config,accuracy,TPR,FPR,FNR,AUC,TPR completed installs,TPR failed installs
+rf,eDySec-17 as counts,96.1,94.28,2.09,5.72,99.17,93.2,95.18
+mlp,eDySec-17 as counts,94.24,93.02,4.54,6.98,98.15,93.94,92.39
+rf,"eDySec-17 as text, raw dependency list",96.02,94.25,2.22,5.75,99.35,92.67,95.53
+mlp,"eDySec-17 as text, raw dependency list",95.64,94.18,2.9,5.82,99.13,93.5,94.74
+rf,"eDySec-17 as text, no dependency list",96.05,94.22,2.12,5.78,99.34,92.79,95.37
+mlp,"eDySec-17 as text, no dependency list",95.34,94.46,3.79,5.54,98.95,93.5,95.22
+rf,headline set,97.99,97.35,1.38,2.65,99.79,96.77,97.83
+mlp,headline set,97.52,97.25,2.2,2.75,99.57,96.36,97.95

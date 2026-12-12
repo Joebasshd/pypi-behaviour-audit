@@ -3,7 +3,7 @@
 import numpy as np
 from sklearn.model_selection import StratifiedGroupKFold, StratifiedKFold
 
-from .models import make_model
+from . import models
 
 
 def folds(scheme, y, groups=None, seed=0, n_folds=5):
@@ -18,7 +18,7 @@ def folds(scheme, y, groups=None, seed=0, n_folds=5):
     raise ValueError(f"unknown scheme {scheme!r}; expected 'random' or 'grouped'")
 
 
-def oof_scores(feat, y, kind, num_cols, scheme="grouped", seed=0, n_folds=5, train_mask=None):
+def oof_scores(feat, y, kind, num_cols, scheme="grouped", seed=0, n_folds=5, train_mask=None, use_pattern=True):
     """Out-of-fold malicious-class probabilities for every package.
 
     ``train_mask`` drops packages from the training side of each fold only (for example failed
@@ -30,6 +30,6 @@ def oof_scores(feat, y, kind, num_cols, scheme="grouped", seed=0, n_folds=5, tra
     for train, test in folds(scheme, y, groups, seed, n_folds):
         if train_mask is not None:
             train = train[train_mask[train]]
-        model = make_model(kind, num_cols, seed).fit(feat.iloc[train], y[train])
+        model = models.make_model(kind, num_cols, seed, use_pattern).fit(feat.iloc[train], y[train])
         scores[test] = model.predict_proba(feat.iloc[test])[:, 1]
     return scores

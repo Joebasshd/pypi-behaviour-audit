@@ -1,0 +1,11 @@
+,,,accuracy,accuracy,TPR,TPR,FPR,FPR,FNR,FNR,AUC,AUC,family seen in train,family seen in train
+,,,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std
+model,features,split,,,,,,,,,,,,
+rf,leaky,grouped,98.94,0.23,98.91,0.37,1.02,0.26,1.09,0.37,99.95,0.02,0.0,0.0
+mlp,leaky,grouped,98.49,0.27,98.32,0.43,1.35,0.39,1.68,0.43,99.87,0.04,0.0,0.0
+rf,leak-safe,grouped,98.08,0.19,97.4,0.47,1.24,0.29,2.6,0.47,99.8,0.06,0.0,0.0
+mlp,leak-safe,grouped,97.47,0.31,96.89,0.7,1.96,0.56,3.11,0.7,99.56,0.13,0.0,0.0
+rf,headline,random,98.21,0.21,97.73,0.31,1.31,0.25,2.27,0.31,99.83,0.04,11.67,0.49
+mlp,headline,random,97.36,0.39,97.06,0.66,2.34,0.57,2.94,0.66,99.58,0.11,11.67,0.49
+rf,headline,grouped,98.06,0.22,97.42,0.5,1.3,0.31,2.58,0.5,99.79,0.06,0.0,0.0
+mlp,headline,grouped,97.44,0.25,96.98,0.53,2.11,0.43,3.02,0.53,99.55,0.09,0.0,0.0

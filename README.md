@@ -24,7 +24,7 @@ The `data/` folder is git-ignored.
 The exploratory analysis is complete: notebooks `01`–`08` in `notebooks/` answer all four research questions, and their findings drive the next steps. Planned deliverables:
 
 - [x] A small Python package for loading the tables, building leakage-safe splits and reporting base-rate-aware metrics (`src/pypi_behaviour_audit`)
-- [ ] Reproducible experiments with fixed seeds, a pinned environment and one command per results table
+- [x] Reproducible experiments with fixed seeds, a pinned environment and one command per results table (`experiments/`)
 - [ ] A paper draft written from the results
 
 ## Package
@@ -57,6 +57,29 @@ print(f"completed-install malware caught at 1% FPR: {tpr:.1%}, real alerts at 0.
 | `metrics` | Accuracy/TPR/FPR/AUC, Wilson intervals, precision at a base rate, detection at a fixed false-positive rate |
 
 `headline` is the feature set to use: 52 behavioural columns with no Install-table columns, which leak the label (see notebooks 02–05). Run the tests with `pytest`; the dataset checks are skipped when `data/processed` is absent.
+
+## Results tables
+
+Each script in `experiments/` produces one results table, prints it and writes CSVs to `results/`. Seeds are fixed and default to the counts the notebooks used. Use `--seeds N` for fewer or more seeds, `--data-dir` to point at the CSVs and `--out` to change the output folder.
+
+To reproduce the exact environment, install the pinned versions first (results were produced with Python 3.14.0):
+
+```
+pip install -r requirements-lock.txt
+pip install -e .
+```
+
+| Command | Table | Question | Seeds | Notebook |
+|---|---|---|---|---|
+| `python experiments/table1_leakage.py` | Shortcut rules; detection by feature set and random vs family-grouped split | 1 | 5 | 01–03 |
+| `python experiments/table2_trace_tables.py` | Each trace table alone and left out | 2 | 3 | 02 |
+| `python experiments/table3_install_state.py` | Flag rate by install state; training with vs without failed installs at fixed false-alarm rates | 1, 3 | 3 | 04–05 |
+| `python experiments/table4_base_rates.py` | Share of real alerts at 1%, 0.1% and 0.01% malware | 3 | 3 | 03, 05 |
+| `python experiments/table5_evasion.py` | Detection when malware mimics benign activity levels | 4 | 3 | 08 |
+| `python experiments/table6_edysec_features.py` | eDySec's 17 features against the headline set | 2 | 2 | 06 |
+| `python experiments/table7_install_era.py` | Whether the install-date gap shows up in behaviour | robustness | 5 | 07 |
+
+Run times on a laptop range from about two and a half minutes (table 4) to about twenty-five (table 1); all seven take about an hour. Each script writes its tables as CSV files to `results/`.
 
 ## Scope
 

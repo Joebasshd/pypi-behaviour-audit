@@ -1,0 +1,7 @@
+,benign early vs malicious early,benign early vs malicious late
+all behaviour,0.992 ± 0.001,0.969 ± 0.001
+Filetop,0.884 ± 0.006,0.867 ± 0.007
+Opensnoop,0.967 ± 0.005,0.952 ± 0.006
+SysCall,0.991 ± 0.001,0.976 ± 0.002
+TCP,0.838 ± 0.011,0.897 ± 0.009
+Pattern,0.882 ± 0.009,0.790 ± 0.010

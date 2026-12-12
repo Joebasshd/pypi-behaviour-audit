@@ -1,0 +1,12 @@
+config,numeric columns,pattern text,accuracy,TPR,FPR,FNR,AUC
+all tables,52,True,98.04,97.38,1.31,2.62,99.79
+only Filetop,9,False,86.31,86.86,14.23,13.14,94.43
+only Opensnoop,12,False,93.81,91.85,4.24,8.15,98.37
+only SysCall,22,False,98.04,97.53,1.44,2.47,99.75
+only TCP,9,False,89.7,86.8,7.4,13.2,96.64
+only Pattern,0,True,85.54,80.48,9.42,19.52,92.25
+all but Filetop,43,True,98.09,97.53,1.35,2.47,99.78
+all but Opensnoop,40,True,97.75,96.75,1.25,3.25,99.72
+all but SysCall,30,True,96.35,94.79,2.09,5.21,99.35
+all but TCP,43,True,98.14,97.54,1.26,2.46,99.79
+all but Pattern,52,False,98.04,97.66,1.58,2.34,99.8

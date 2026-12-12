@@ -1,0 +1,7 @@
+,,AUC (completed vs benign),AUC (completed vs benign),partial AUC FPR<=1%,partial AUC FPR<=1%,caught @FPR 0.25%,caught @FPR 0.25%,caught @FPR 0.50%,caught @FPR 0.50%,caught @FPR 1.00%,caught @FPR 1.00%,caught @FPR 1.30%,caught @FPR 1.30%
+,,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std
+model,training,,,,,,,,,,,,
+mlp,trained on all,99.38,0.1,93.8,0.66,86.69,1.06,91.13,1.15,93.91,0.61,95.01,0.45
+mlp,trained without failed installs,99.4,0.04,94.43,0.07,87.31,1.23,91.44,0.36,94.46,0.36,95.27,0.36
+rf,trained on all,99.68,0.01,96.61,0.11,92.13,0.48,94.84,0.2,96.23,0.17,96.72,0.15
+rf,trained without failed installs,99.74,0.01,96.96,0.18,92.97,0.38,94.79,0.31,96.59,0.2,97.29,0.13

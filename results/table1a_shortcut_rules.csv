@@ -1,0 +1,4 @@
+,accuracy,TPR,FPR,TP,FP
+name ends with .tar.gz,99.99,99.97,0.0,7125.0,0.0
+Direct_Dependency_Count == 0,75.14,99.99,49.64,7126.0,3546.0
+lists itself as a dependency,71.61,43.16,0.0,3076.0,0.0
